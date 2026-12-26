@@ -267,6 +267,57 @@ main{max-width:650px;padding:24px}
 .charts-gallery .charts-pair-slide>.jsgz-frame+.charts-pair-captions{margin-inline:30px}
 .charts-gallery .charts-pair-captions>span{min-width:0;text-align:center}
 @media(max-width:420px){.charts-gallery .charts-pair-slide>.charts-pair-captions{gap:8px}.charts-gallery .charts-pair-slide>.jsgz-frame+.charts-pair-captions{margin-inline:26px}}
+
+/* V67: editor-only flat controls, matching the tab navigation. */
+#admin button, #admin label.gallery-upload, #admin input[type=file]::file-selector-button {
+  appearance:none; -webkit-appearance:none; border:0; border-radius:0; box-shadow:none;
+  background:#f1f1f1; color:#111; font-family:"Pretendard Site",Arial,sans-serif;
+  font-size:13px; font-weight:500; line-height:1.35; padding:9px 13px;
+  min-height:36px; cursor:pointer; transition:background .12s,color .12s;
+}
+#admin button:hover:not(:disabled), #admin label.gallery-upload:hover, #admin input[type=file]::file-selector-button:hover {background:#e5e5e5;color:#111}
+#admin button:active:not(:disabled) {background:#d8d8d8}
+#admin button:disabled {opacity:.35;cursor:default}
+#admin button:focus-visible,#admin label.gallery-upload:focus-within {outline:2px solid #777;outline-offset:2px}
+#admin .edit-tab-nav button {background:transparent;text-align:left;font-weight:400;padding:10px 8px}
+#admin .edit-tab-nav button[aria-current=true],#admin button[aria-pressed=true] {background:#ededed;color:#111;font-weight:700;box-shadow:none}
+#admin .edit-tab-nav button:hover {background:#f1f1f1}
+#admin .formatbar button,#admin .line-controls button {width:36px;min-width:36px;height:36px;padding:0;font-weight:800;display:inline-grid;place-items:center}
+#admin .formatbar button {font-size:16px}
+#admin .line-controls button {font-size:14px}
+#admin .since-options button {font-size:12px;padding:7px 5px;white-space:normal}
+#admin .since-options button[aria-pressed=true] {background:#ddd;font-weight:700}
+#admin .bar button {min-height:40px}
+#admin .bar .action {background:#111;color:#fff;font-weight:700}
+#admin .bar .action:hover:not(:disabled) {background:#333;color:#fff}
+#admin label.gallery-upload {display:inline-flex;align-items:center;justify-content:center;margin:6px 0;font-weight:500}
+#admin input[type=file]::file-selector-button {margin-right:10px}
+#admin .gallery-upload input[type=file] {min-height:0}
+
+
+/* V68: softly rounded editor controls only. */
+#admin button, #admin label.gallery-upload, #admin input[type=file]::file-selector-button {border:0; border-radius:6px; box-shadow:none; background:#ededed;}
+#admin .edit-tab-nav button {background:transparent;border-radius:6px;}
+#admin .edit-tab-nav button[aria-current=true], #admin button[aria-pressed=true] {background:#ededed;}
+#admin .bar .action {background:#111;color:#fff;}
+#admin .bar .action:hover:not(:disabled) {background:#333;color:#fff;}
+
+/* V69: transparent idle controls; gray only on hover or selection. */
+#admin button, #admin label.gallery-upload, #admin input[type=file]::file-selector-button {background:transparent;color:#111;border:0;border-radius:6px;box-shadow:none;}
+#admin .bar .action {background:transparent;color:#111;}
+@media (hover:hover) {
+#admin button:hover:not(:disabled), #admin .bar .action:hover:not(:disabled), #admin .edit-tab-nav button:hover, #admin label.gallery-upload:hover, #admin input[type=file]::file-selector-button:hover {background:#ededed;color:#111;}
+}
+@media (hover:none) {
+#admin button:hover:not(:disabled), #admin .bar .action:hover:not(:disabled), #admin .edit-tab-nav button:hover, #admin label.gallery-upload:hover, #admin input[type=file]::file-selector-button:hover {background:transparent;color:#111;}
+}
+#admin button:active:not(:disabled), #admin .bar .action:active:not(:disabled), #admin .edit-tab-nav button[aria-current=true], #admin button[aria-pressed=true], #admin .since-options button[aria-pressed=true] {background:#ededed;color:#111;}
+
+/* V70: keep button typography stable across interaction states. */
+#admin .edit-tab-nav button[aria-current=true] {font-weight:400;}
+#admin button[aria-pressed=true], #admin .since-options button[aria-pressed=true] {font-weight:500;}
+#admin .formatbar button[aria-pressed=true], #admin .line-controls button[aria-pressed=true] {font-weight:800;}
+
 </style><main class="initial-loading"><div class="top"><button class="plain" id="editLink" disabled aria-label="편집 메뉴" title="편집 메뉴">★&#xfe0e;</button></div><section id="public"><div id="startupStatus" role="status" hidden><span id="startupMessage"></span><button type="button" id="startupRetry" hidden>다시 불러오기</button></div><div id="identity" class="identity"></div><div id="tiles" class="tiles"></div><div id="links"></div><div id="gallery" class="gallery"></div></section><dialog id="chartZoom" style="padding:12px;max-width:95vw;max-height:95vh;border:1px solid #111"><button type="button" class="secondary" id="closeZoom" style="display:block;margin:0 0 8px auto">닫기 ×</button><img id="zoomImage" alt="확대 이미지" style="display:block;max-width:85vw;max-height:80vh;width:auto;height:auto;object-fit:contain;margin:auto"></dialog><section id="admin" class="admin" hidden><h2>EDIT.</h2><div id="login"><form id="loginForm"><label for="email">이메일</label><input id="email" type="email" autocomplete="username" required><label for="password">비밀번호</label><input id="password" type="password" autocomplete="current-password" required><div class="bar"><button class="action">로그인</button></div></form></div><div id="editor" hidden><div class="bar"><button class="secondary" id="logout">로그아웃</button><button class="secondary" id="preview">미리보기</button><button class="action" id="save">SAVE & PUBLISH</button></div><div id="fields"></div></div><div id="status" class="status" role="status"></div></section><div class="foot"><span>© gyoza</span></div></main><script>
 const SUPABASE_URL='https://vnnptbiocrntmgpblflx.supabase.co', KEY='sb_publishable_B18BUROxGaHioTWUPdFDzA_DS2Jv0vb', OWNER='f2309f85-1a09-48b3-ae5a-9e15f3030aba';
 const $=id=>document.getElementById(id);let db=null;const names=['ONE PIECE',"JOJO'S BIZARRE ADVENTURE",'BLEACH','ETC.'];const blank=()=>({name:'',range:'',dream:'',fav:'',second:'',cp:'',avoid:'',note:''});const initial=()=>({nickname:'',bio:'',image:'',genres:[blank(),blank(),blank()],etc:[],watchedAnime:'',threeD:{fav:'',avoid:''},notice:'',emphasis:'',links:[],images:[],jsgzTitle:'',jsgzSince:'',jsgzSinceColor:'mono',jsgzSinceFill:'on',jsgzSinceStyle:'planet',jsgzSinceCap:'round',jsgzSinceFont:'light',jsgz:[],charts:[]});let data=initial(), draft=initial(), loaded=false;
