@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>about gyoza</title><meta name="site-version" content="80"><link rel="preload" href="./PretendardVariable.woff2" as="font" type="font/woff2" crossorigin><style>#dreamLoader{display:none}html.dream-loading #dreamLoader{display:grid;place-items:center;position:fixed;inset:0;background:#fafafa;z-index:9999}html.dream-loading main{visibility:hidden}#dreamLoader svg{width:22px;height:34px;animation:dreamBlink 1.2s ease-in-out infinite}@keyframes dreamBlink{50%{opacity:.2;transform:scale(.85)}}@media(prefers-reduced-motion:reduce){#dreamLoader svg{animation:none}}
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>about gyoza</title><meta name="site-version" content="81"><link rel="preload" href="./PretendardVariable.woff2" as="font" type="font/woff2" crossorigin><style>#dreamLoader{display:none}html.dream-loading #dreamLoader{display:grid;place-items:center;position:fixed;inset:0;background:#fafafa;z-index:9999}html.dream-loading main{visibility:hidden}#dreamLoader svg{width:22px;height:34px;animation:dreamBlink 1.2s ease-in-out infinite}@keyframes dreamBlink{50%{opacity:.2;transform:scale(.85)}}@media(prefers-reduced-motion:reduce){#dreamLoader svg{animation:none}}
 /* V76: SD / links / commission */
 .dream-gallery{gap:40px}
 .dream-gallery>.jsgz-feed{border-top:0;padding-top:0}
@@ -387,18 +387,22 @@ main:has(#admin:not([hidden])) {max-width:900px}
 .jsgz-scroll-frame>.jsgz-track{grid-column:2;grid-row:1}
 .jsgz-scroll-frame>.next{grid-column:3;grid-row:1}
 /* V78: one consistent rhythm for direct links and expandable work titles. */
-.archive-panel .archive-content{display:grid;gap:0;--archive-row-height:30px;--archive-font-size:13px;--archive-font-weight:600}
+.archive-panel .archive-content{display:grid;gap:3px;--archive-row-height:34px;--archive-font-size:13px;--archive-font-weight:600}
 .archive-panel .archive-description{margin:0 0 10px;padding:0;color:#555;font:400 13px/1.65 var(--site-font);white-space:pre-wrap;overflow-wrap:anywhere}
 .archive-panel .archive-description strong{font-weight:800;color:#111}
 .archive-panel .archive-group{border:0;min-width:0;margin:0;padding:0}
-.archive-panel .archive-group>summary,.archive-panel .archive-text-links a{box-sizing:border-box;min-height:var(--archive-row-height);padding:5px 0;color:#111;font-family:var(--site-font);font-size:var(--archive-font-size);font-weight:var(--archive-font-weight);line-height:1.4}
-.archive-panel .archive-group>summary{display:flex;align-items:center;justify-content:space-between;gap:10px;background:transparent;border:0}
+.archive-panel .archive-group>summary,.archive-panel .archive-text-links a{box-sizing:border-box;min-height:var(--archive-row-height);padding:6px 0;color:#111;font-family:var(--site-font);font-size:var(--archive-font-size);font-weight:var(--archive-font-weight);line-height:1.4}
+.archive-panel .archive-group>summary{min-height:36px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:transparent;border:0}
 .archive-panel .archive-group>summary span{min-width:0;overflow-wrap:anywhere}
 .archive-panel .archive-group>summary:after{content:none}
 .archive-panel .archive-group-caret{width:11px;height:8px;flex:none;transition:transform .15s ease}
 .archive-panel .archive-group[open] .archive-group-caret{transform:rotate(180deg)}
-.archive-panel .archive-text-links{display:grid;gap:0;justify-items:start}
-.archive-panel .archive-group>.archive-text-links{padding:0 0 4px 12px}
+/* V81: column-major link rows, balanced automatically, with comfortable spacing. */
+.archive-panel .archive-text-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--archive-rows,1),minmax(var(--archive-row-height),auto));grid-auto-flow:column;gap:4px 18px;align-items:stretch;justify-items:start;min-width:0}
+.archive-panel .archive-text-links.is-single{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;grid-auto-flow:row}
+@media(max-width:340px){.archive-panel .archive-text-links{grid-template-columns:minmax(0,1fr);grid-template-rows:none;grid-auto-flow:row}}
+
+.archive-panel .archive-group>.archive-text-links{padding:2px 0 8px 12px}
 .archive-panel .archive-text-links a{display:inline-flex;align-items:center;gap:4px;text-decoration:none;min-width:0;max-width:100%;overflow-wrap:anywhere;background:none;border:0}
 .archive-panel .archive-text-links a span{min-width:0;overflow-wrap:anywhere}
 .archive-panel .archive-text-links a:hover,.archive-panel .archive-text-links a:focus-visible{text-decoration:underline}
@@ -564,13 +568,23 @@ function cardContent(d,i,n){return i<3?entry(d.genres[i],n):i===3?d.etc.map(e=>e
 function dreamLinkRow(items){return `<div class="dream-inline-links">${items.map(l=>({...l,href:linkHref(l.url)})).filter(l=>l.href).map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener noreferrer">${heartText(l.href.replace(/\/$/,'')==='https://jsgz.pages.dev'&&l.label==='Dream homepage'?'dream site':l.label||l.url)}<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12L12 4M5 4H12V11"/></svg></a>`).join('')}</div>`}
 function linkList(items){return items.map(l=>({...l,href:linkHref(l.url)})).filter(l=>l.href).map(l=>`<a class="link" href="${esc(l.href)}" target="_blank" rel="noopener noreferrer"><span class="link-label" title="${esc(l.label||l.url)}">${heartText(l.label||l.url)}</span><svg class="link-arrow" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12L12 4M5 4H12V11"/></svg></a>`).join('')}
 function archiveTextLinks(items){
- return items.map(l=>({...l,href:linkHref(l.url)})).filter(l=>l.href).map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener noreferrer"><span>${heartText(l.label||l.url)}</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12L12 4M5 4H12V11"/></svg></a>`).join('');
+ const links=items.map(l=>({...l,href:linkHref(l.url)})).filter(l=>l.href);
+ if(!links.length)return '';
+ const markup=links.map(l=>`<a href="${esc(l.href)}" target="_blank" rel="noopener noreferrer"><span>${heartText(l.label||l.url)}</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 12L12 4M5 4H12V11"/></svg></a>`).join('');
+ return `<div class="archive-text-links${links.length===1?' is-single':''}" style="--archive-rows:${Math.ceil(links.length/2)}">${markup}</div>`;
 }
 function archivePanel(d){
  const direct=archiveTextLinks(d.archiveLinks);
- const groups=d.archiveGroups.map(g=>`<details class="archive-group"><summary><span>${heartText(g.title.trim()||'제목 없음')}</span><svg class="archive-group-caret" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 1L8 8L15 1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary><div class="archive-text-links">${archiveTextLinks(g.links)||'<p class="archive-empty">등록된 링크가 없습니다.</p>'}</div></details>`).join('');
- return `<details class="charts-panel archive-panel"><summary aria-label="ARCHIVE"><svg class="charts-arrow" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><path d="M0 0H18L9 12Z"/></svg><span class="archive-label">ARCHIVE</span></summary><div class="content archive-content">${String(d.archiveDescription??"").trim()?`<p class="archive-description">${rich(d.archiveDescription)}</p>`:""}${direct?`<div class="archive-text-links">${direct}</div>`:''}${groups}${!direct&&!groups?'<p class="archive-empty">아직 등록된 링크가 없습니다.</p>':''}</div></details>`;
+ const groups=d.archiveGroups.map(g=>`<details class="archive-group" name="archive-work"><summary><span>${heartText(g.title.trim()||'제목 없음')}</span><svg class="archive-group-caret" viewBox="0 0 16 10" aria-hidden="true"><path d="M1 1L8 8L15 1" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></summary>${archiveTextLinks(g.links)||'<p class="archive-empty">등록된 링크가 없습니다.</p>'}</details>`).join('');
+ return `<details class="charts-panel archive-panel"><summary aria-label="ARCHIVE"><svg class="charts-arrow" viewBox="0 0 18 12" fill="currentColor" aria-hidden="true"><path d="M0 0H18L9 12Z"/></svg><span class="archive-label">ARCHIVE</span></summary><div class="content archive-content">${String(d.archiveDescription??"").trim()?`<p class="archive-description">${rich(d.archiveDescription)}</p>`:""}${direct}${groups}${!direct&&!groups?'<p class="archive-empty">아직 등록된 링크가 없습니다.</p>':''}</div></details>`;
 }
+// The shared name enables native exclusive details. This also covers older browsers.
+$('tiles').addEventListener('toggle',e=>{
+ const group=e.target;
+ if(!group.open||!group.classList?.contains('archive-group'))return;
+ const panel=group.closest('.archive-panel');
+ if(panel)panel.querySelectorAll('.archive-group[open]').forEach(other=>{if(other!==group)other.open=false});
+},true);
 function renderExtras(d){$('links').innerHTML=linkList(d.links);$('gallery').innerHTML=d.images.map((src,i)=>img(src)?`<img src="${esc(img(src))}" alt="추가 이미지 ${i+1}" loading="lazy">`:'').join('')}
 const cardNames=[...names,'Xx','JSGZ!!'];
 function render(d,lazy=false){renderIdentity(d);$('tiles').innerHTML=cardNames.map((n,i)=>`<details${lazy?` data-lazy-index="${i}"`:''}><summary aria-label="${esc(n)}"><svg viewBox="0 0 320 145" aria-hidden="true" fill="currentColor" font-family="Arial,sans-serif" font-weight="800" letter-spacing="-2">${art[i]}</svg></summary><div class="content">${lazy?'':cardContent(d,i,n)}</div></details>`).join('')+(lazy?'':chartsPanel(d.charts)+archivePanel(d));fitPairing();renderExtras(d)}
