@@ -450,19 +450,28 @@ function jsgzGallery(items,charts=false,dreamLinks=[]){
   const feed=rest.length?`<div class="jsgz-feed${rest.length>1?' has-slides':''}" data-index="0" role="region" aria-label="${name} 사진 피드" tabindex="0">${rest.length>1?`<div class="jsgz-scroll-frame">${arrow(-1,true)}<div class="jsgz-track">${rest.map((item,i)=>figure(item,i+first,true)).join('')}</div>${arrow(1,false)}</div>`:rest.map((item,i)=>figure(item,i+first,true)).join('')}${rest.length>1?`<div class="jsgz-controls"><span class="jsgz-count" aria-live="polite">1 / ${rest.length}</span>${rest.map((_,i)=>`<span class="jsgz-dot${i===0?' active':''}" aria-hidden="true"></span>`).join('')}</div>`:''}</div>`:'';
   return `<div class="jsgz-gallery${charts?' charts-gallery':' dream-gallery'}">${pair}${charts?'':dreamLinkRow(dreamLinks)}${feed}</div>`;
 }
+function jsgzPositions(track){
+  const slides=Array.from(track.children);
+  if(!slides.length)return [];
+  const first=slides[0].getBoundingClientRect().left;
+  return slides.map(slide=>slide.getBoundingClientRect().left-first);
+}
 function syncJsgz(track){
-  const feed=track.closest('.jsgz-feed'), slides=track.children;
-  if(!track.clientWidth||!slides.length)return;
-  const i=Math.max(0,Math.min(slides.length-1,Math.round(track.scrollLeft/(track.clientWidth+12))));
+  const feed=track.closest('.jsgz-feed'), positions=jsgzPositions(track);
+  if(!track.clientWidth||!positions.length)return;
+  const i=positions.reduce((best,x,j)=>Math.abs(x-track.scrollLeft)<Math.abs(positions[best]-track.scrollLeft)?j:best,0);
   feed.dataset.index=String(i);
-  feed.querySelector('[data-jsgz-step="-1"]').disabled=track.scrollLeft<2;
-  feed.querySelector('[data-jsgz-step="1"]').disabled=track.scrollLeft>track.scrollWidth-track.clientWidth-2;
+  feed.querySelector('[data-jsgz-step="-1"]').disabled=i===0;
+  feed.querySelector('[data-jsgz-step="1"]').disabled=i===positions.length-1;
   feed.querySelectorAll('.jsgz-dot').forEach((dot,j)=>dot.classList.toggle('active',i===j));
-  const count=feed.querySelector('.jsgz-count');if(count)count.textContent=`${i+1} / ${slides.length}`;
+  const count=feed.querySelector('.jsgz-count');if(count)count.textContent=`${i+1} / ${positions.length}`;
 }
 function moveJsgz(feed,step){
-  const track=feed?.querySelector('.jsgz-track');if(!track)return;
-  track.scrollBy({left:step*(track.clientWidth+12),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  const track=feed?.querySelector('.jsgz-track');if(!track||!track.clientWidth)return;
+  const positions=jsgzPositions(track);if(!positions.length)return;
+  const current=positions.reduce((best,x,j)=>Math.abs(x-track.scrollLeft)<Math.abs(positions[best]-track.scrollLeft)?j:best,0);
+  const next=Math.max(0,Math.min(positions.length-1,current+Math.sign(step)));
+  track.scrollTo({left:positions[next],behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
 }
 $('tiles').addEventListener('scroll',e=>{if(e.target.classList?.contains('jsgz-track'))syncJsgz(e.target)},true);
 $('tiles').addEventListener('toggle',e=>{if(e.target.open)requestAnimationFrame(()=>e.target.querySelectorAll('.jsgz-track').forEach(syncJsgz))},true);
