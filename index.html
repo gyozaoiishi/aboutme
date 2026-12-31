@@ -234,18 +234,7 @@ main{max-width:650px;padding:24px}
 .entry h3,.entry .entry-heading{font-family:var(--site-font);font-size:17px;font-weight:800;line-height:1.4;margin:0}
 .entry p,.entry .entry-group p,.entry.watched-anime p,.notice{font-family:var(--site-font);font-size:16px;font-weight:400;line-height:1.76;color:#555}
 .entry .entry-label{font-family:var(--site-font);font-size:16px;font-weight:800;color:#111;line-height:inherit}
-.entry .entry-label.range-marker{
-    font-family:var(--site-font);
-    font-size:20px;
-    font-weight:800;
-    color:#000;
-    -webkit-text-stroke:0;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    align-self:stretch;
-    width:var(--marker-width);
-}
+.entry .entry-label.range-marker{font-family:var(--site-font);font-size:20px;font-weight:800;color:#000;-webkit-text-stroke:0}
 .entry .entry-heading .entry-label{font-size:17px}
 .entry strong,.entry p strong,.notice strong,.notice b,.identity strong,.line-meter strong{font-weight:800;color:#111}
 .entry .entry-group{margin-top:15.2px}
@@ -433,7 +422,7 @@ function heartText(s){return jpText(esc(s)).replace(/[♥♡]/g,symbolIcon)}
 function rich(s){return esc(s).split(/(\*\*[^*\n]+\*\*)/g).map((v,i)=>i%2?'<strong>'+jpText(v.slice(2,-2)).replace(/[♥♡☆★]/g,symbolIcon)+'</strong>':jpText(v).replace(/[♥♡]/g,symbolIcon)).join('')}
 function entryLine(label,value){if(!String(value??'').trim())return '';label=label.trim();if(!label)return `<p>${rich(value)}</p>`;const symbol=/^[♥♡☆★]$/.test(label);return `<p class="labeled"><b class="entry-label${symbol?' symbol':''}">${symbol?symbolIcon(label):esc(label)}</b><span class="entry-value">${rich(value)}</span></p>`}
 function entryHeading(n){return `<h3 class="entry-heading"><span class="entry-label symbol">${symbolIcon('★')}</span><span class="entry-value">${heartText(n)}</span></h3>`}
-function rangeLine(value){const v=String(value??'');const m=v.match(/^\s*([~～])\s*/);if(!m)return entryLine('',v);return `<p class="labeled"><span class="entry-label range-marker">${esc(m[1])}</span><span class="entry-value">${rich(v.slice(m[0].length))}</span></p>`}
+function rangeLine(value){const v=String(value??'');const m=v.match(/^\s*([~～])\s*/);if(!m)return entryLine('',v);return `<p class="labeled"><b class="entry-label symbol">${esc(m[1])}</b><span class="entry-value">${rich(v.slice(m[0].length))}</span></p>`}
 function entry(e,n){const groups=[[rangeLine(e.range)],[entryLine('♥',e.dream)],[entryLine('♡',e.fav),entryLine('☆',e.second)],[entryLine('CP',e.cp)],[entryLine('X',e.avoid)],[entryLine('',e.note)]];return `<div class="entry">${n?entryHeading(n):''}${groups.map(g=>g.filter(Boolean).join('')).filter(Boolean).map(g=>`<div class="entry-group">${g}</div>`).join('')}</div>`}
 function threeDEntry(d){const fav=String(d?.fav??'').split(/\r?\n/).map(s=>s.trim()).filter(Boolean).map(s=>s.replace(/^♡\s*/, '').trim()).filter(Boolean);const avoid=String(d?.avoid??'').trim();if(!fav.length&&!avoid)return '';return `<div class="entry three-d">${entryHeading('3D')}${fav.length?`<div class="entry-group">${fav.map(s=>entryLine('♡',s)).join('')}</div>`:''}${avoid?`<div class="entry-group">${entryLine('X',avoid)}</div>`:''}</div>`}
 function chartPhotos(item){return [{src:item.src,caption:String(item.caption??'')},...(typeof item.pairSrc==='string'?[{src:item.pairSrc,caption:String(item.pairCaption??'')}]:[])].filter(p=>img(p.src))}
