@@ -234,13 +234,19 @@ main{max-width:650px;padding:24px}
 .entry h3,.entry .entry-heading{font-family:var(--site-font);font-size:17px;font-weight:800;line-height:1.4;margin:0}
 .entry p,.entry .entry-group p,.entry.watched-anime p,.notice{font-family:var(--site-font);font-size:16px;font-weight:400;line-height:1.76;color:#555}
 .entry .entry-label{font-family:var(--site-font);font-size:16px;font-weight:800;color:#111;line-height:inherit}
-.entry .entry-label.range-marker{font-family:var(--site-font);font-size:20px;font-weight:800;color:#000;-webkit-text-stroke:0}
-          .entry .entry-label.range-marker{
+.entry .entry-label.range-marker{
+    font-family:var(--site-font);
+    font-size:20px;
+    font-weight:800;
+    color:#000;
+    -webkit-text-stroke:0;
     display:flex;
     align-items:center;
     justify-content:center;
-    align-self:stretch;
     width:var(--marker-width);
+    height:1.76em;
+    position:relative;
+    top:-.3em;
 }
 .entry .entry-heading .entry-label{font-size:17px}
 .entry strong,.entry p strong,.notice strong,.notice b,.identity strong,.line-meter strong{font-weight:800;color:#111}
